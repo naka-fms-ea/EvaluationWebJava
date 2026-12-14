@@ -1,0 +1,34 @@
+@startuml Bank
+
+class Contact {
+-contactID: Integer
+-firstName: String
+-lastName: String
+-email: String
+-phone: String
+-address: String
++getFirstName()
++getLastName()
++getEmail()
++getPhone()
++getAddress()
++setFirstName(String firstName)
++setLastName(String lastName)
++setEmail(String email)
++setPhone(String phone)
++setAddress(String address)
++toString()
+}
+
+class Category {
+-categoryId : Integer
+-name : String
++getName()
++setName(String name)
++toString()
+}
+
+
+Contact "0..n" -- "0..1" Category  : appartient >
+
+@enduml
