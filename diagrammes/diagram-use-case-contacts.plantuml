@@ -1,0 +1,30 @@
+@startuml Contacts
+
+left to right direction
+skinparam packageStyle rect
+skinparam shadowing false
+
+actor Utilisateur as utilisateur
+actor Administrateur as administrateur
+
+rectangle Application {
+	(Ajouter un contact) as ajouter
+	(Supprimer un contact) as supprimer
+	(Mettre à jour un contact) as mettre
+	(Recherche un contact) as rechercher
+    (Gérer les contacts) as gérer
+    (Gérer les catégories) as gérertest
+    (Envoyer un message) as envoyer
+
+
+	utilisateur --> ajouter
+	utilisateur --> supprimer
+	utilisateur --> mettre
+    utilisateur --> rechercher
+    administrateur --> gérer
+    administrateur -->gérertest
+    utilisateur -->envoyer
+
+}
+
+@enduml
