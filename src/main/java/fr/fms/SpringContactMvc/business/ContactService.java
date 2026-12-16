@@ -11,7 +11,7 @@ public interface ContactService {
 
     public Page<Contact> getContactsByPage(int page, int size);
 
-    //public Page<Contact> searchContacts(String keyword, int page, int size);
+    public Page<Contact> searchContacts(String keyword, int page, int size);
 
     public void deleteContact(Long id);
 
