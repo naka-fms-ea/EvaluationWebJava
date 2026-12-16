@@ -19,12 +19,16 @@ public class ContactController {
         this.contactService = contactService;
     }
 
-    @GetMapping("index")
-    public String index(Model model, @RequestParam(name = "page", defaultValue = "0")int page) {
 
-        Page<Contact> contacts = contactService.getContactsByPage(page, 5);
+    @GetMapping("index")
+    public String index(Model model,
+                        @RequestParam(name = "page", defaultValue = "0")int page,
+                        @RequestParam(name = "keyword", defaultValue = "")String keyword) {
+
+        Page<Contact> contacts = contactService.searchContacts(keyword, page, 5);
 
         model.addAttribute("listContact", contacts);
+        model.addAttribute("keyword", keyword);
 
         return "contacts";
 
