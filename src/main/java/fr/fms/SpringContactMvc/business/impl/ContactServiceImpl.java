@@ -5,6 +5,7 @@ import fr.fms.SpringContactMvc.dao.ContactRepository;
 import fr.fms.SpringContactMvc.entities.Contact;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,9 +30,9 @@ public class ContactServiceImpl implements ContactService {
         return contactRepository.findAll(PageRequest.of(page, size, Sort.by("id")));
     }
 
-    /*public Page<Contact> searchContacts(String keyword, int page, int size) {
-        return contactRepository.findByNameContains(keyword, PageRequest.of(page, size));
-    }*/
+    public Page<Contact> searchContacts(String keyword, int page, int size) {
+        return contactRepository.findContactsByLastNameContains(keyword, PageRequest.of(page, size));
+    }
 
     public void deleteContact(Long id) {
         contactRepository.deleteById(id);
