@@ -51,6 +51,12 @@
                     <td th:text="${contact.email}"></td>
                     <td th:text="${contact.phone}"></td>
                     <td th:text="${contact.address}"></td>
+                    <td><form th:action="@{/delete}" method="post">
+                        <input type="hidden" name="id" th:value="${contact.id}">
+                        <input type="hidden" name="page" th:value="${listContact.number}">
+                        <input type="hidden" name="keyword" th:value="${keyword}">
+                        <button type="submit" class="btn btn-danger"> Supprimer </button>
+                    </form></td>
                 </tr>
                 </tbody>
             </table>
