@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <title> Formulaire d'ajout d'un contact </title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="container mt-4">
+        <form th:action="@{/save}" th:object="${contact}" method="post">
+            <div class="mb-3">
+                <label id="firstName" for="firstName" class="form-check-label">
+                    Prénom
+                </label>
+                <input type="text" class="form-control" th:field="*{firstName}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{firstName}"></div>
+            </div>
+            <div class="mb-3">
+                <label id="lastName" for="lastName" class="form-check-label">
+                    Nom
+                </label>
+                <input type="text" class="form-control" th:field="*{lastName}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{lastName}"></div>
+            </div>
+            <div class="mb-3">
+                <label id="email" for="email" class="form-check-label">
+                    Email
+                </label>
+                <input type="text" class="form-control" th:field="*{email}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{email}"></div>
+            </div>
+            <div class="mb-3">
+                <label id="phone" for="phone" class="form-check-label">
+                    Téléphone
+                </label>
+                <input type="text" class="form-control" th:field="*{phone}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{phone}"></div>
+            </div>
+            <div class="mb-3">
+                <label id="address" for="address" class="form-check-label">
+                    Adresse
+                </label>
+                <input type="text" class="form-control" th:field="*{address}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{address}"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                Enregistrer
+            </button>
+        </form>
+    </div>
+
+</main>
+</body>
+</html>
