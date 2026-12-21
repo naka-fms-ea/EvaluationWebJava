@@ -21,14 +21,30 @@ class Contact {
 }
 
 class Category {
--categoryId : Integer
--name : String
+-categoryId: Integer
+-name: String
 +getName()
 +setName(String name)
 +toString()
 }
 
+class Message {
+-messageId: Integer
+-fromContact: String
+-toContact: String
+-content: String
++getFromContact()
++getToContact()
++getContent()
++setFromContact()
++setToContact()
++setContent()
++toString()
+}
+
 
 Contact "0..n" -- "0..1" Category  : appartient >
+
+Contact "0..1" -- "0..n" Message  : écrit >
 
 @enduml
